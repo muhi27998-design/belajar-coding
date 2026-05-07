@@ -1,0 +1,328 @@
+e<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termux Coding - Belajar Coding dari HP Android</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Poppins:wght@400;600&display=swap');
+        
+        :root {
+            --primary: #00ff9d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary);
+        }
+        
+        .hero {
+            height: 100vh;
+            background: url('https://source.unsplash.com/random/1920x1080/?coding,terminal') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 20, 0.85);
+        }
+        
+        .hero-content {
+            position: relative;
+            max-width: 800px;
+            padding: 2rem;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: black;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px var(--primary);
+        }
+        
+        section {
+            padding: 5rem 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            padding: 0 2rem;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+        
+        .terminal {
+            background: #000;
+            color: #00ff9d;
+            font-family: 'Roboto Mono', monospace;
+            padding: 1.5rem;
+            border-radius: 10px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            margin: 1.5rem 0;
+        }
+        
+        footer {
+            background: #0a0a0a;
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 2px solid var(--primary);
+        }
+        
+        .share-btn {
+            background: #1da1f2;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">TERMUX<span style="color:white;">CODE</span></div>
+            <div>
+                <a href="#tutorial" class="btn" style="padding:8px 20px; font-size:0.9rem;">Tutorial</a>
+                <a href="#tools" class="btn" style="padding:8px 20px; font-size:0.9rem;">Tools</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Belajar Coding Langsung dari HP Android</h1>
+            <p class="subtitle">Menggunakan Aplikasi Termux • Tanpa Laptop • Full Power</p>
+            <p style="margin: 2rem 0; font-size:1.2rem;">Ubah HP kamu jadi mesin coding profesional. Python, Node.js, Git, Web Server, dan masih banyak lagi!</p>
+            <a href="#panduan" class="btn">Mulai Sekarang →</a>
+            <a href="#" onclick="shareWebsite()" class="btn share-btn">Bagikan Website Ini</a>
+        </div>
+    </section>
+
+    <section id="panduan">
+        <div class="container">
+            <h2>🚀 Panduan Lengkap Termux Coding</h2>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h3>1. Instalasi Termux</h3>
+                    <ul>
+                        <li>Buka Google Play Store atau F-Droid</li>
+                        <li>Cari <strong>Termux</strong> (Official)</li>
+                        <li>Install & buka aplikasi</li>
+                    </ul>
+                    <div class="terminal">
+$ pkg update && pkg upgrade -y
+$ pkg install git python nodejs -y
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>2. Setup Awal</h3>
+                    <div class="terminal">
+$ termux-setup-storage
+$ pkg install python clang ffmpeg -y
+$ pip install requests flask numpy pandas
+                    </div>
+                    <p><strong>Tips:</strong> Gunakan <code>pkg install</code> untuk package Termux</p>
+                </div>
+
+                <div class="card">
+                    <h3>3. Tools Keren yang Bisa Dipakai</h3>
+                    <ul>
+                        <li><strong>Python + Flask/Django</strong> → Buat Web App</li>
+                        <li><strong>Node.js + Express</strong> → Backend JS</li>
+                        <li><strong>Git</strong> → Version Control</li>
+                        <li><strong>ngrok / localtunnel</strong> → Buka port ke internet</li>
+                        <li><strong>vim/neovim</strong> → Coding langsung di terminal</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tutorial" style="background:#111;">
+        <div class="container">
+            <h2>📚 Tutorial Populer</h2>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Web Server di HP</h3>
+                    <div class="terminal">
+$ pkg install python
+$ mkdir myweb && cd myweb
+$ cat > index.html << EOF
+&lt;h1&gt;Halo dari Termux!&lt;/h1&gt;
+EOF
+$ python -m http.server 8080
+                    </div>
+                    <p>Akses di browser: <code>http://localhost:8080</code></p>
+                </div>
+
+                <div class="card">
+                    <h3>Bot Telegram / WhatsApp</h3>
+                    <p>Buat bot sendiri pakai Python. Bisa jalan 24 jam selama HP nyala.</p>
+                    <a href="#" class="btn" style="font-size:0.9rem;">Lihat Tutorial Bot →</a>
+                </div>
+
+                <div class="card">
+                    <h3>Expose ke Internet (ngrok)</h3>
+                    <div class="terminal">
+$ pkg install nodejs
+$ npm install -g localtunnel
+$ lt --port 8080
+                    </div>
+                    <p>Orang lain bisa akses website kamu secara online!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tools">
+        <div class="container">
+            <h2>🔧 Tools & Command Favorit</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <strong>Update Termux</strong>
+                    <div class="terminal">$ pkg update && pkg upgrade</div>
+                </div>
+                <div class="card">
+                    <strong>Install Semua Sekali</strong>
+                    <div class="terminal">$ pkg install git python nodejs neovim ffmpeg yt-dlp -y</div>
+                </div>
+                <div class="card">
+                    <strong>Jalankan Server Selamanya</strong>
+                    <div class="terminal">$ pkg install termux-services<br>$ sv-enable sshd</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Termux Coding Community</strong></p>
+        <p>Website ini dibuat untuk edukasi • Kamu bisa host sendiri di GitHub Pages, Netlify, atau Vercel</p>
+        <p style="margin-top: 1rem;">
+            <a href="https://github.com" target="_blank" style="color:var(--primary);">GitHub</a> • 
+            <a href="#" onclick="copyCode()" style="color:var(--primary);">Salin Kode Website Ini</a>
+        </p>
+        <p style="margin-top: 2rem; font-size:0.9rem; opacity:0.7;">Dibuat dengan ❤️ untuk para coder Android Indonesia</p>
+    </footer>
+
+    <script>
+        function shareWebsite() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Termux Coding - Belajar Coding dari HP',
+                    text: 'Belajar coding langsung dari HP Android pakai Termux! Gratis & lengkap.',
+                    url: window.location.href
+                });
+            } else {
+                alert('Link website: ' + window.location.href + '\n\nBagikan ke teman-temanmu!');
+            }
+        }
+
+        function copyCode() {
+            alert('Kamu bisa copy seluruh kode HTML di atas dan simpan sebagai index.html lalu upload ke GitHub Pages / Netlify.');
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html
